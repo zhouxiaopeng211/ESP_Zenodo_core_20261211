@@ -1,0 +1,29 @@
+{
+  "metadata": {
+    "upload_type": "dataset",
+    "title": "Data and code for: Atomic Charges or Sampled Surfaces? Resolving the Source of Gain in Charge-Derived Molecular Representations",
+    "publication_date": "2026-12-12",
+    "creators": [
+      {
+        "name": "Zhou, Xiaopeng",
+        "affiliation": "School of Physics and Optoelectronic Engineering, Hainan University"
+      },
+      {
+        "name": "Guzmán-González, Edgar",
+        "affiliation": "School of Physics and Optoelectronic Engineering, Hainan University"
+      }
+    ],
+    "description": "<p>Research materials accompanying the manuscript <em>Atomic Charges or Sampled Surfaces? Resolving the Source of Gain in Charge-Derived Molecular Representations</em> by Xiaopeng Zhou and Edgar Guzmán-González, Hainan University.</p><p>The archive contains four ZIP bundles: model inputs for 642 FreeSolv and 130,824 QM9 molecules with upstream tables, geometries, ten frozen splits and grouping metadata; 72 original execution files, nine protocols and pinned dependencies; 227 finished fits with 203 held-out prediction exports, training histories and reanalysis scripts; and 134 original best checkpoints with an index covering all 227 models.</p><p>Verify the four nested archives against SHA256SUMS.txt before extraction. See README.md for the CPU evaluation entry point and reanalysis instructions.</p>",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "molecular representations",
+      "ESP charges",
+      "FreeSolv",
+      "QM9",
+      "machine learning",
+      "computational chemistry"
+    ],
+    "prereserve_doi": true
+  }
+}

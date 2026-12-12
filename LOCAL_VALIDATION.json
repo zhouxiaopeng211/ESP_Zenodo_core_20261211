@@ -1,0 +1,39 @@
+{
+  "checks": {
+    "dataset_records": {
+      "freesolv": 642,
+      "qm9": 130824
+    },
+    "original_protocols": 9,
+    "original_execution_files": 72,
+    "original_checkpoints": 134,
+    "test_exports": 203,
+    "training_histories": 227,
+    "all_test_labels_equal_public_labels": true,
+    "relocated_cpu_smoke": true,
+    "relocated_reanalysis_and_paired_bootstrap": true,
+    "common_secret_pattern_scan": true
+  },
+  "files": {
+    "01_datasets.zip": {
+      "bytes": 242720591,
+      "sha256": "ce54778d60cbf1ebdc4a913bc993fb94f70851e0288cbfe64d87f17d5bc2b8f2",
+      "members": 64
+    },
+    "02_code_and_protocols.zip": {
+      "bytes": 302109,
+      "sha256": "442ddff06ad3539cea7e81adac10c2b1a56e19dbdb34759f9142708dd3c27897",
+      "members": 88
+    },
+    "03_results.zip": {
+      "bytes": 96194754,
+      "sha256": "25634d5fd818f14dfff70e5aa3c02bdfa07ea9f85cf8621e0482158e46000704",
+      "members": 1197
+    },
+    "04_checkpoints.zip": {
+      "bytes": 255223244,
+      "sha256": "ac32acce21e58f1999b8bdfe015e069121c727978778ec869b6d00410fe2239f",
+      "members": 135
+    }
+  }
+}
