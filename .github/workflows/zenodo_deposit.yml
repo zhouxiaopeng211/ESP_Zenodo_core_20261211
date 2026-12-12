@@ -1,0 +1,70 @@
+name: Deposit to Zenodo
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deposit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v1.0.1 --repo "${{ github.repository }}" --pattern "*.zip" --dir .
+          ls -lh *.zip
+
+      - name: Create Zenodo deposition
+        id: create
+        env:
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' > payload.json
+          import json
+          meta = json.load(open('.zenodo.json', encoding='utf-8'))
+          meta['upload_type'] = 'dataset'
+          meta['publication_date'] = '2026-12-12'
+          meta['access_right'] = 'open'
+          meta['license'] = 'cc-by-4.0'
+          meta['prereserve_doi'] = True
+          print(json.dumps({'metadata': meta}))
+          PY
+          curl --fail --silent --show-error \
+            -H "Authorization: Bearer ${ZENODO_TOKEN}" \
+            -H "Content-Type: application/json" \
+            -X POST https://zenodo.org/api/deposit/depositions \
+            --data-binary @payload.json > deposition.json
+          python3 -c "import json; d=json.load(open('deposition.json')); print('id='+str(d['id'])); print('bucket='+d['links']['bucket'])"
+
+      - name: Upload ZIP to Zenodo
+        env:
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+        run: |
+          set -euo pipefail
+          BUCKET=$(python3 -c "import json; print(json.load(open('deposition.json'))['links']['bucket'])")
+          ZIP=$(ls *.zip | head -n 1)
+          curl --fail --silent --show-error \
+            -H "Authorization: Bearer ${ZENODO_TOKEN}" \
+            -T "$ZIP" \
+            "${BUCKET}/${ZIP}"
+
+      - name: Publish deposition
+        id: publish
+        env:
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+        run: |
+          set -euo pipefail
+          DEPID=$(python3 -c "import json; print(json.load(open('deposition.json'))['id'])")
+          curl --fail --silent --show-error \
+            -H "Authorization: Bearer ${ZENODO_TOKEN}" \
+            -X POST "https://zenodo.org/api/deposit/depositions/${DEPID}/actions/publish" \
+            > published.json
+          DOI=$(python3 -c "import json; print(json.load(open('published.json'))['doi'])")
+          echo "Zenodo DOI: ${DOI}" >> "$GITHUB_STEP_SUMMARY"
