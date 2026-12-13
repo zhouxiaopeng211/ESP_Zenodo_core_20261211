@@ -1,5 +1,8 @@
 # Data and code for Atomic Charges or Sampled Surfaces?
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25141075.svg)](https://doi.org/10.5281/zenodo.25141075)
+
+
 Research materials accompanying *Atomic Charges or Sampled Surfaces? Resolving the Source of Gain in Charge-Derived Molecular Representations*, by Xiaopeng Zhou and Edgar Guzmán-González, School of Physics and Optoelectronic Engineering, Hainan University.
 
 | Archive | Contents |
